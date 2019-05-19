@@ -17,7 +17,7 @@ sqlite> delete from calls where f="From";
 Convert the `dt` field from `text` to `datetime` using string concatenation and date time functions from SQLite. We create a new table with the new set of columns. We change the format of `dt` field to add separators for year, month, day, hour and minutes, to match standard formatting for timestamps.
 
 ```SQL
-sqlite> create table callrecords as select f, t, datetime(substr(dt, 1,4)||'-'||substr(dt,5,2)||'-'||substr(dt,7,2)||' '||substr(dt,10,2)||':'||substr(dt,11,2)||':00') as ts, duration, cid from calls;
+sqlite> create table callrecords as select f, t, datetime(substr(dt, 1,4)||'-'||substr(dt,5,2)||'-'||substr(dt,7,2)||' '||substr(dt,10,2)||':'||substr(dt,12,2)||':00') as ts, duration, cid from calls;
 sqlite> drop table calls;
 sqlite> VACUUM;
 ```
